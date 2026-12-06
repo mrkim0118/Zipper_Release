@@ -96,34 +96,6 @@ Windows only lets the user confirm a new default app. After turning on associati
 - Files dropped into an open archive are added at its root, not the folder you are viewing.
 - Split archives and formats other than zip, 7z, tar and wim are read-only.
 
-## Build from Source
-
-### Build
-
-Needs the .NET SDK (any version that builds `net48`) and [Inno Setup 6](https://jrsoftware.org/isinfo.php).
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1
-```
-
-The app is in `src/Zipper/bin/Release/net48`, the installer in `Installer/Output`. Zipper.exe, the setup and the uninstaller are signed with a "Manggdy" code signing certificate from the current user's certificate store (`Installer/sign.ps1` creates a self-signed one on first use; other PCs do not trust a self-signed certificate, so use one from a code signing CA for releases). Add `-NoSign` to skip signing.
-
-### Test
-
-Both scripts use the Release build. The GUI test moves the mouse and types, so leave the PC alone while it runs.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tests/cli-test.ps1
-```
-
-```powershell
-powershell -STA -ExecutionPolicy Bypass -File tests/gui-test.ps1
-```
-
-### Release
-
-Raise `Version` in `src/Zipper/Zipper.csproj` and `AppVersion` in `Installer/Zipper.iss`, then run `build.ps1`. To update the engine, copy `7z.exe`, `7z.dll` and `License.txt` from a 7-Zip x64 install into `ThirdParty/7-Zip`. To redraw the icon, run `Assets/make-icon.ps1`.
-
 ## Project Layout
 
 | Path | Contents |

@@ -96,34 +96,6 @@ Windows는 사용자가 직접 확정해야 기본 앱을 바꿉니다. 파일 �
 - 열린 압축 파일에 끌어 놓은 파일은 보고 있는 폴더가 아니라 최상위에 추가됩니다.
 - 분할 압축 파일과 zip, 7z, tar, wim 외 형식은 읽기 전용입니다.
 
-## 소스에서 빌드
-
-### Build
-
-.NET SDK(`net48`을 빌드할 수 있는 버전)와 [Inno Setup 6](https://jrsoftware.org/isinfo.php)이 필요합니다.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1
-```
-
-프로그램은 `src/Zipper/bin/Release/net48`, 설치 파일은 `Installer/Output`에 생깁니다.
-
-### Test
-
-두 스크립트 모두 Release 빌드를 씁니다. GUI 테스트는 마우스와 키보드를 직접 움직이니 도는 동안 PC를 건드리지 마세요.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tests/cli-test.ps1
-```
-
-```powershell
-powershell -STA -ExecutionPolicy Bypass -File tests/gui-test.ps1
-```
-
-### Release
-
-`src/Zipper/Zipper.csproj`의 `Version`과 `Installer/Zipper.iss`의 `AppVersion`을 올린 뒤 `build.ps1`을 실행합니다. 엔진을 바꾸려면 7-Zip x64 설치 폴더의 `7z.exe`, `7z.dll`, `License.txt`를 `ThirdParty/7-Zip`에 복사하세요. 아이콘은 `Assets/make-icon.ps1`로 다시 그립니다.
-
 ## 프로젝트 구조
 
 | Path | Contents |
